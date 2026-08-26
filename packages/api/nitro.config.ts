@@ -3,6 +3,9 @@ import { defineConfig } from "nitro";
 // https://nitro.build/config
 export default defineConfig({
   serverDir: "./",
+  // Ensures the /v1/** CORS header (below) also reaches error responses —
+  // see utils/error-handler.ts for why routeRules headers alone aren't enough.
+  errorHandler: "./utils/error-handler",
   experimental: {
     openAPI: true,
   },
