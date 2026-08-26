@@ -13,8 +13,8 @@
 # lockfile) that would otherwise silently shadow this repo's own `import`
 # script in package.json.
 #
-# Usage: ./scripts/add_edition.sh <edition-code>
-# Example: ./scripts/add_edition.sh de
+# Usage: ./scripts/add_edition_to_db.sh <edition-code>
+# Example: ./scripts/add_edition_to_db.sh de
 
 set -euo pipefail
 

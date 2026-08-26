@@ -9,13 +9,13 @@
 # corrupt/incomplete wiktionary.db reaching a live restart is worse than the
 # stale data staying up a bit longer.
 #
-# Usage: ./scripts/deploy_to_pi.sh [pi-host]
-# Example: ./scripts/deploy_to_pi.sh pi@raspberrypi.local
+# Usage: ./scripts/deploy_db_to_pi.sh [pi-host]
+# Example: ./scripts/deploy_db_to_pi.sh pi@raspberrypi.local
 #
 # Override the remote path or container name via env vars if your setup
 # differs from the defaults used throughout this project's deployment.md:
-#   REMOTE_DB_PATH=~/wiktapi-data/wiktionary.db ./scripts/deploy_to_pi.sh
-#   CONTAINER_NAME=wiktapi ./scripts/deploy_to_pi.sh
+#   REMOTE_DB_PATH=~/wiktapi-data/wiktionary.db ./scripts/deploy_db_to_pi.sh
+#   CONTAINER_NAME=wiktapi ./scripts/deploy_db_to_pi.sh
 
 set -euo pipefail
 
