@@ -1,14 +1,17 @@
 import type { NitroErrorHandler } from "nitro/types";
 
 /**
- * Adds the `/v1/**` CORS header to error responses too.
+ * Adds the CORS header of the `/v1` routes to error responses too.
  *
- * `routeRules` in nitro.config.ts sets `access-control-allow-origin` for
- * successful responses, but Nitro's built-in error handler builds its own
- * headers object from scratch and never consults routeRules — so a 404/400
- * (e.g. a word not found) comes back with no CORS header at all, which a
- * browser then reports as a CORS failure instead of the real status code.
- * This wraps the default handler's response and merges the header back in.
+ * @remarks
+ * `routeRules` in nitro.config.ts only covers successful responses: Nitro's default error
+ * handler builds its own headers. Without this, a browser reports a 404 (e.g. a word not
+ * found) as a CORS failure instead of showing the real status code.
+ *
+ * @param error - The error to respond to.
+ * @param event - The request that failed.
+ * @param context - Holds Nitro's `defaultHandler`, which builds the response.
+ * @returns The default error response, with the CORS header added.
  */
 const errorHandler: NitroErrorHandler = async (error, event, { defaultHandler }) => {
   const response = await defaultHandler(error, event);
